@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
-const CALENDLY_URL = "https://calendly.com/duoplex92/30min";
+const TEAM_EMAIL = "team@duoplex.pro";
 
 type BriefPayload = {
   serviceLabel: string;
@@ -27,6 +27,15 @@ const row = (label: string, value: string) => `
   </tr>`;
 
 export async function POST(request: Request) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("send-brief failed: RESEND_API_KEY is not configured");
+    return NextResponse.json(
+      { ok: false, error: "Email service is not configured" },
+      { status: 503 }
+    );
+  }
+
   let payload: BriefPayload;
   try {
     payload = await request.json();
@@ -43,20 +52,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT ?? 587),
-    secure: Number(process.env.SMTP_PORT) === 465,
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-  });
+  const from = process.env.RESEND_FROM ?? "Duoplex <noreply@duoplex.pro>";
 
-  const from = `"Duoplex" <${process.env.MAIL_FROM}>`;
-  const teamInbox = process.env.MAIL_TO ?? process.env.MAIL_FROM ?? "";
-
-  const teamHtml = `
+  const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;">
       <h2 style="color:#0f172a;">New project brief</h2>
       <table style="border-collapse:collapse;width:100%;font-size:14px;">
@@ -77,45 +75,23 @@ export async function POST(request: Request) {
       </p>
     </div>`;
 
-  const clientHtml = `
-    <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;color:#334155;font-size:15px;line-height:1.7;">
-      <h2 style="color:#0f172a;">Thanks for reaching out, ${escapeHtml(name)}!</h2>
-      <p>
-        We've received your project brief${serviceLabel ? ` for <strong>${escapeHtml(serviceLabel)}</strong>` : ""}
-        and our team is reviewing it now.
-      </p>
-      <p>
-        If you haven't booked your free 30-minute strategy call yet, pick a
-        time that works for you:
-      </p>
-      <p>
-        <a href="${CALENDLY_URL}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:600;">
-          Book your call
-        </a>
-      </p>
-      <p>
-        Talk soon,<br />
-        <strong>The Duoplex Team</strong><br />
-        <a href="mailto:${teamInbox}" style="color:#2563eb;">${teamInbox}</a>
-      </p>
-    </div>`;
-
   try {
-    await transporter.sendMail({
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
       from,
-      to: teamInbox,
+      to: TEAM_EMAIL,
       replyTo: email,
       subject: `Project brief — ${serviceLabel || "New inquiry"}`,
-      html: teamHtml,
+      html,
     });
 
-    await transporter.sendMail({
-      from,
-      to: email,
-      replyTo: teamInbox,
-      subject: "We received your project brief — Duoplex",
-      html: clientHtml,
-    });
+    if (error) {
+      console.error("send-brief failed:", error);
+      return NextResponse.json(
+        { ok: false, error: "Failed to send email" },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ ok: true });
   } catch (error) {

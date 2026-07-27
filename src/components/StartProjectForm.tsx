@@ -315,7 +315,7 @@ export function StartProjectForm() {
     return () => window.removeEventListener("message", onMessage);
   }, []);
 
-  /** Emails the brief to the team and a confirmation to the client via SMTP. */
+  /** Emails the brief to the team via Resend. */
   const sendBrief = async () => {
     setSendStatus("sending");
     try {
