@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,6 +11,10 @@ import {
   PhoneCall,
 } from "lucide-react";
 import { allServices, serviceCategories } from "@/data/services";
+import {
+  captureAttribution,
+  formatAttributionForEmail,
+} from "@/lib/attribution";
 import { cn } from "@/lib/utils";
 import { HeroHeading } from "@/components/ui/hero-heading";
 
@@ -229,6 +233,7 @@ const stepLabels = ["Service", "Your problem", "Your details"];
 
 export function StartProjectForm() {
   const searchParams = useSearchParams();
+  const pathname = usePathname();
   const paramService = searchParams.get("service") ?? "";
   const initialService = allServices.find((s) => s.slug === paramService);
 
@@ -318,20 +323,26 @@ export function StartProjectForm() {
   /** Emails the brief to the team via Resend. */
   const sendBrief = async () => {
     setSendStatus("sending");
+    const attribution = captureAttribution(searchParams, pathname);
     try {
       const res = await fetch("/api/send-brief", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           serviceLabel,
-          answers: questions
-            .filter((q) => answers[q.id])
-            .map((q) => ({ label: q.label, value: answers[q.id] })),
+          answers: [
+            ...questions
+              .filter((q) => answers[q.id])
+              .map((q) => ({ label: q.label, value: answers[q.id] })),
+            ...formatAttributionForEmail(attribution),
+          ],
           brief,
           name,
           email,
           phone: phone.trim() ? `${dialCode} ${phone.trim()}` : "",
           company,
+          leadSource: attribution.source || undefined,
+          attribution,
         }),
       });
       setSendStatus(res.ok ? "sent" : "failed");

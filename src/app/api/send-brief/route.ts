@@ -3,6 +3,16 @@ import { Resend } from "resend";
 
 const TEAM_EMAIL = "team@duoplex.pro";
 
+type LeadAttribution = {
+  source?: string;
+  medium?: string;
+  campaign?: string;
+  content?: string;
+  term?: string;
+  referrer?: string;
+  landingPage?: string;
+};
+
 type BriefPayload = {
   serviceLabel: string;
   answers: { label: string; value: string }[];
@@ -11,6 +21,8 @@ type BriefPayload = {
   email: string;
   phone: string;
   company: string;
+  leadSource?: string;
+  attribution?: LeadAttribution;
 };
 
 const escapeHtml = (value: string) =>
@@ -43,8 +55,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { serviceLabel, answers = [], brief, name, email, phone, company } =
-    payload;
+  const {
+    serviceLabel,
+    answers = [],
+    brief,
+    name,
+    email,
+    phone,
+    company,
+    leadSource,
+    attribution,
+  } = payload;
   if (!name?.trim() || !email?.trim()) {
     return NextResponse.json(
       { ok: false, error: "Name and email are required" },
@@ -59,6 +80,7 @@ export async function POST(request: Request) {
       <h2 style="color:#0f172a;">New project brief</h2>
       <table style="border-collapse:collapse;width:100%;font-size:14px;">
         ${row("Service", serviceLabel || "Not specified")}
+        ${leadSource ? row("Channel", leadSource) : ""}
         ${answers
           .filter((a) => a?.label && a?.value)
           .map((a) => row(a.label, a.value))
@@ -68,10 +90,22 @@ export async function POST(request: Request) {
         ${row("Email", email)}
         ${phone ? row("Phone", phone) : ""}
         ${company ? row("Company", company) : ""}
+        ${
+          attribution?.source
+            ? row(
+                "UTM source / medium",
+                [attribution.source, attribution.medium].filter(Boolean).join(" / ")
+              )
+            : ""
+        }
+        ${attribution?.campaign ? row("UTM campaign", attribution.campaign) : ""}
+        ${attribution?.content ? row("UTM content", attribution.content) : ""}
+        ${attribution?.landingPage ? row("Landing page", attribution.landingPage) : ""}
       </table>
       <p style="color:#64748b;font-size:13px;margin-top:16px;">
-        Submitted via the Start a Project form on duoplex.pro. Reply to this
-        email to reach the client directly.
+        Submitted via duoplex.pro${
+          leadSource ? ` (${leadSource} funnel)` : ""
+        }. Reply to this email to reach the client directly.
       </p>
     </div>`;
 
@@ -81,7 +115,7 @@ export async function POST(request: Request) {
       from,
       to: TEAM_EMAIL,
       replyTo: email,
-      subject: `Project brief — ${serviceLabel || "New inquiry"}`,
+      subject: `${leadSource === "linkedin" ? "LinkedIn lead" : "Project brief"} — ${serviceLabel || "New inquiry"}`,
       html,
     });
 
