@@ -5,11 +5,11 @@ import {
   Code2,
   Cpu,
   Globe,
-  Megaphone,
   Palette,
   PenTool,
+  PhoneCall,
   Layout,
-  Shield,
+  ScanSearch,
   ShoppingCart,
   Smartphone,
   Sparkles,
@@ -78,10 +78,32 @@ const categories: Category[] = [
   },
   {
     id: "technology",
-    toggleLabel: "Technology & AI",
-    title: "Software Development, AI & Cloud Solutions",
+    toggleLabel: "AI & Automation",
+    title: "AI Voice Agents, Automation & Development",
     accent: "duoplex-green",
     services: [
+      {
+        title: "AI Voice Agents & Receptionists",
+        icon: PhoneCall,
+        capabilities: [
+          "AI receptionists that answer every call 24/7 in a natural human voice — no hold music, no voicemail.",
+          "Appointment booking straight into your calendar, with every caller qualified and logged to your CRM.",
+          "Trained on your services, pricing, and policies, with instant human handoff for complex calls.",
+        ],
+        painEliminated:
+          "Ends missed calls and lost jobs — the average small business loses six figures a year to unanswered phones. Your line is now answered every time, even at 2 a.m.",
+      },
+      {
+        title: "AI Workflow & Business Automation",
+        icon: Cpu,
+        capabilities: [
+          "Fixed-scope automations built on n8n and Make — lead qualification, review requests, and back-office work.",
+          "Workflow automation connecting your CRM, email, WhatsApp, and internal tools.",
+          "Custom AI agents trained on your business data to qualify leads and cut busywork.",
+        ],
+        painEliminated:
+          "Stops leads going cold and staff drowning in repetitive admin — automation responds in seconds and frees your team for real work.",
+      },
       {
         title: "Web & Mobile App Development",
         icon: Smartphone,
@@ -93,46 +115,24 @@ const categories: Category[] = [
         painEliminated:
           "Removes the limits of off-the-shelf software — you get technology built around your exact business processes, not the other way around.",
       },
-      {
-        title: "AI & Business Automation",
-        icon: Cpu,
-        capabilities: [
-          "AI chatbots and virtual assistants that answer customers instantly, day and night.",
-          "Workflow automation connecting your CRM, email, WhatsApp, and internal tools.",
-          "Custom AI solutions trained on your business data to qualify leads and cut busywork.",
-        ],
-        painEliminated:
-          "Stops leads going cold and staff drowning in repetitive admin — automation responds in seconds and frees your team for real work.",
-      },
-      {
-        title: "Cloud Hosting & Cybersecurity",
-        icon: Shield,
-        capabilities: [
-          "Managed cloud hosting with 99.9% uptime and automatic scaling for traffic spikes.",
-          "Continuous backups and disaster recovery, so your data is never at risk.",
-          "Security hardening, firewalls, and encryption that keep threats out.",
-        ],
-        painEliminated:
-          "Eliminates website downtime, data loss, and security scares — your systems stay online, protected, and maintained without you thinking about it.",
-      },
     ],
   },
   {
     id: "growth",
-    toggleLabel: "Marketing & E-Commerce",
-    title: "Digital Marketing, E-Commerce & Amazon Growth",
+    toggleLabel: "AI Search & E-Commerce",
+    title: "AI Search Visibility, E-Commerce & Amazon Growth",
     accent: "purple-400",
     services: [
       {
-        title: "Digital Marketing & Paid Advertising",
-        icon: Megaphone,
+        title: "AI Search Optimization (AEO)",
+        icon: ScanSearch,
         capabilities: [
-          "Google Ads and Meta (Facebook & Instagram) campaigns managed for real ROI.",
-          "SEO and conversion tracking, so you know exactly which channels bring profit.",
-          "Retargeting and funnel optimization that turn lost visitors into buyers.",
+          "Get your brand cited by ChatGPT, Perplexity, Gemini, and Google AI Overviews — where buyers now research.",
+          "30-day AI Visibility Audit showing exactly which questions you win and lose against competitors.",
+          "Schema, entity, and authority optimization, plus funnel work that turns AI visibility into sales.",
         ],
         painEliminated:
-          "Ends wasted ad spend and guesswork marketing — every dollar is tracked, tested, and tied to actual sales, not vanity metrics.",
+          "Ends being invisible where buying decisions now start — when customers ask AI who to hire, your brand is the answer, not your competitor.",
       },
       {
         title: "E-Commerce Solutions",

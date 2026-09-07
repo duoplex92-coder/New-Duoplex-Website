@@ -1,22 +1,22 @@
 import {
   BadgeDollarSign,
   Clapperboard,
-  Cloud,
   Code2,
   Cpu,
   Film,
   Layout,
-  Megaphone,
   Palette,
   PenTool,
+  PhoneCall,
   Rocket,
+  ScanSearch,
   Search,
-  Server,
   ShoppingCart,
   Store,
   Target,
   TrendingUp,
   Wand2,
+  Workflow,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -381,13 +381,92 @@ export const serviceCategories: ServiceCategory[] = [
     ],
   },
   {
-    label: "Development",
+    label: "AI & Development",
     slug: "development",
     icon: Code2,
     accent: GREEN,
     intro:
-      "Fast, resilient engineering across the stack. We ship modern frontends and automate the backend so buyer intent is captured and acted on in real time.",
+      "AI that answers, automates, and acts — backed by fast, resilient engineering. From voice agents that never miss a call to workflows that run your back office on autopilot.",
     services: [
+      {
+        slug: "ai-voice-agents",
+        title: "AI Voice Agents",
+        icon: PhoneCall,
+        tagline: "24/7 AI receptionists that never miss a call",
+        summary:
+          "62% of calls to small businesses go unanswered — and 85% of those callers never call back. We deploy AI voice agents that answer every call, qualify the lead, and book the appointment, 24/7, for a fraction of a receptionist's cost.",
+        overview: {
+          heading: "Every missed call is a missed customer",
+          body: [
+            "The average small business loses six figures a year to missed calls. A caller who hits voicemail rarely leaves a message — they simply dial your competitor. An AI voice agent removes that leak entirely: every call is answered on the first ring, at 2 p.m. or 2 a.m.",
+            "Our agents are trained on your business — your services, pricing, service area, and FAQs. They qualify the caller, answer common questions in a natural human voice, book directly into your calendar, and route urgent or complex calls to a real person with a full summary attached.",
+            "The math is simple: a full-time receptionist costs $50,000+ per year and covers 40 hours a week. An AI voice agent covers all 168 hours for a small monthly fee — and one recovered job often pays for months of service. It's the highest-ROI automation a service business can buy in 2026.",
+          ],
+        },
+        capabilities: [
+          {
+            title: "24/7 call answering & booking",
+            description:
+              "Natural-voice agents that answer instantly and book appointments straight into your calendar.",
+          },
+          {
+            title: "Lead qualification & routing",
+            description:
+              "Every caller is qualified, logged to your CRM, and urgent calls escalate to a human.",
+          },
+          {
+            title: "Trained on your business",
+            description:
+              "Custom knowledge of your services, pricing, and policies — no generic scripts.",
+          },
+        ],
+        deliverables: [
+          "Custom voice agent setup",
+          "Calendar & CRM integration",
+          "Call flows & escalation rules",
+          "Call recordings & weekly reports",
+        ],
+        outcomes: [
+          { value: "100%", label: "Calls answered" },
+          { value: "24/7", label: "Coverage, including after-hours" },
+          { value: "-90%", label: "Cost vs. human receptionist" },
+        ],
+        process: [
+          {
+            title: "Demo",
+            description:
+              "We build a working agent on your real business info and let you call it.",
+          },
+          {
+            title: "Launch",
+            description:
+              "Phone number, calendar, and CRM wired in — live within days.",
+          },
+          {
+            title: "Optimize",
+            description:
+              "We review transcripts weekly and keep tuning answers and booking rates.",
+          },
+        ],
+        faqs: [
+          {
+            q: "Will callers know they're talking to an AI?",
+            a: "Modern voice models have crossed the threshold where calls feel natural and helpful. We disclose it where required, and most callers simply care that their question was answered and their appointment was booked — instantly, with no hold music.",
+          },
+          {
+            q: "What happens when a call is too complex for the agent?",
+            a: "The agent transfers to your team live, or takes a structured message and sends an instant summary by SMS, email, or Slack. Nothing gets guessed — anything uncertain escalates to a human.",
+          },
+          {
+            q: "Which businesses benefit most?",
+            a: "High-call-volume services where a missed call is a lost job: HVAC, plumbing, roofing, dental and medical practices, law firms, real estate, and salons. If your phone rings while your team is busy, this pays for itself.",
+          },
+          {
+            q: "How fast can we go live?",
+            a: "Most agents launch within one to two weeks: a few days to train the agent on your business and integrate your calendar and CRM, then a supervised launch period while we tune it on real calls.",
+          },
+        ],
+      },
       {
         slug: "frontend-engineering",
         title: "Frontend Engineering",
@@ -457,34 +536,42 @@ export const serviceCategories: ServiceCategory[] = [
         ],
       },
       {
-        slug: "backend-automation",
-        title: "Backend & Automation",
-        icon: Server,
-        tagline: "Webhooks, CRM sync & lead routing",
+        slug: "ai-workflow-automation",
+        title: "AI Workflow Automation",
+        icon: Workflow,
+        tagline: "Fixed-scope automations that replace busywork",
         summary:
-          "Intelligent cloud backends that capture, route, and act on leads instantly. We eliminate manual admin and make sure no hot lead ever goes cold.",
+          "Productized AI automations built on n8n and Make — lead qualification, review requests, outreach pipelines, and back-office workflows. Fixed scope, fixed price, live in weeks, with hours of manual work removed every day.",
+        overview: {
+          heading: "You don't need an AI strategy. You need one workflow that works.",
+          body: [
+            "Most businesses know they should be using AI — the blocker is knowing where to start. We solve that with fixed-scope automation packages that target the workflows eating the most hours: qualifying inbound leads, chasing reviews, running outreach, and processing documents and intake.",
+            "Every automation is built on proven orchestration platforms like n8n and Make, wired into the tools you already use, with AI steps (GPT, Claude) handling the classification, drafting, and decision-making that used to need a human.",
+            "Because packages are productized, you know the price and the outcome before we start — and a monthly retainer keeps everything monitored, maintained, and improving as your volume grows.",
+          ],
+        },
         capabilities: [
           {
-            title: "Multi-channel routing",
+            title: "Lead capture & qualification",
             description:
-              "Instant WhatsApp, SMS, and email distribution the moment a lead arrives.",
+              "Every inbound lead scored, enriched, routed, and answered within 60 seconds.",
           },
           {
-            title: "CRM synchronization",
+            title: "Back-office automation",
             description:
-              "Live sync linking marketing channels directly to your team's tools.",
+              "Document intake, invoicing, and data entry handled by AI-powered pipelines.",
           },
           {
-            title: "Webhook execution",
+            title: "CRM & multi-channel sync",
             description:
-              "Hands-free lead routing through custom database webhooks.",
+              "WhatsApp, SMS, email, and CRM wired together so nothing is copied by hand.",
           },
         ],
         deliverables: [
-          "Automation architecture",
-          "Webhook & CRM integrations",
-          "Notification workflows",
-          "Monitoring & alerts",
+          "Automation audit & roadmap",
+          "n8n / Make workflow builds",
+          "CRM & webhook integrations",
+          "Monitoring, alerts & retainer support",
         ],
         outcomes: [
           { value: "60s", label: "Lead response" },
@@ -493,22 +580,27 @@ export const serviceCategories: ServiceCategory[] = [
         ],
         process: [
           {
-            title: "Map flows",
-            description: "We diagram every lead path and handoff.",
+            title: "Audit",
+            description:
+              "We find the workflow where automation saves the most hours first.",
           },
           {
             title: "Automate",
-            description: "Webhooks, routing, and sync wired end-to-end.",
+            description: "Fixed-scope build on n8n or Make, wired end-to-end.",
           },
           {
             title: "Monitor",
-            description: "Alerts and dashboards keep it reliable.",
+            description: "Alerts, dashboards, and monthly tuning keep it reliable.",
           },
         ],
         faqs: [
           {
-            q: "Which CRMs and tools can you integrate?",
-            a: "HubSpot, Salesforce, Zoho, Google Sheets, WhatsApp and Twilio, Slack, and virtually anything with an API. Custom webhooks cover tools that don't have native integrations.",
+            q: "What does a typical automation package cost?",
+            a: "Packages are fixed-scope: entry automations like review requests or lead qualification start around $1,000, multi-step pipelines run $2,500–$5,000, and AI-powered workflows with GPT or Claude steps range higher. You know the price before we build.",
+          },
+          {
+            q: "Which tools can you integrate?",
+            a: "HubSpot, Salesforce, Zoho, Google Sheets, WhatsApp and Twilio, Slack, and virtually anything with an API. n8n and Make cover hundreds of native integrations, and custom webhooks handle the rest.",
           },
           {
             q: "Do we need to replace our current tools?",
@@ -517,10 +609,6 @@ export const serviceCategories: ServiceCategory[] = [
           {
             q: "What happens if an automation fails?",
             a: "Every workflow ships with retries, error alerts, and monitoring dashboards. You find out about issues from us — not from a lost lead.",
-          },
-          {
-            q: "How fast can leads actually be routed?",
-            a: "Under sixty seconds from form submission to a notification in your sales channel, including CRM entry and lead scoring along the way.",
           },
         ],
       },
@@ -592,149 +680,92 @@ export const serviceCategories: ServiceCategory[] = [
           },
         ],
       },
-      {
-        slug: "cloud-security",
-        title: "Cloud & Security",
-        icon: Cloud,
-        tagline: "Managed Ubuntu, backups & firewalls",
-        summary:
-          "High-availability infrastructure and hardened security. We deploy and manage resilient cloud systems so you stay online during traffic spikes and sealed against threats.",
-        capabilities: [
-          {
-            title: "Managed Ubuntu servers",
-            description:
-              "High-availability deployments tuned for heavy workloads.",
-          },
-          {
-            title: "Failover & backups",
-            description:
-              "Automated live failover and continuous real-time backups.",
-          },
-          {
-            title: "Cybersecurity",
-            description:
-              "Advanced firewall configs and end-to-end encryption.",
-          },
-        ],
-        deliverables: [
-          "Infrastructure setup",
-          "Backup & failover config",
-          "Firewall & encryption",
-          "Uptime monitoring",
-        ],
-        outcomes: [
-          { value: "99.9%", label: "Uptime" },
-          { value: "real-time", label: "Backups" },
-          { value: "0", label: "Unpatched vulnerabilities" },
-        ],
-        process: [
-          {
-            title: "Provision",
-            description: "We stand up resilient, right-sized infrastructure.",
-          },
-          {
-            title: "Harden",
-            description: "Firewalls, encryption, and backup loops in place.",
-          },
-          {
-            title: "Maintain",
-            description: "Proactive monitoring and patching.",
-          },
-        ],
-        faqs: [
-          {
-            q: "Can you migrate us without downtime?",
-            a: "Yes. We run staged migrations with the new environment fully tested in parallel, then switch traffic over with live failover in place — visitors never notice.",
-          },
-          {
-            q: "What happens if a server goes down at 3 a.m.?",
-            a: "Automated failover takes over immediately while our monitoring alerts us. Most incidents are resolved before anyone on your side notices.",
-          },
-          {
-            q: "Do you work with our existing cloud provider?",
-            a: "Yes — AWS, DigitalOcean, Hetzner, and most major providers. We can also recommend and provision the most cost-effective setup for your workload.",
-          },
-          {
-            q: "How are backups handled?",
-            a: "Continuous, real-time backups stored separately from production, with restores tested regularly. A backup you've never restored is not a backup.",
-          },
-        ],
-      },
     ],
   },
   {
-    label: "Marketing & Growth",
+    label: "AI Search & Growth",
     slug: "marketing-growth",
     icon: TrendingUp,
     accent: PURPLE,
     intro:
-      "Traffic without optimization is a donation to ad networks. We build ad systems on clean data and real return — turning spend into scalable, profitable acquisition.",
+      "Your buyers now shortlist vendors inside ChatGPT before they ever hit Google. We make AI engines cite your brand — then convert that visibility into pipeline with funnels built on clean data.",
     services: [
       {
-        slug: "paid-traffic",
-        title: "Paid Traffic",
-        icon: Megaphone,
-        tagline: "Meta & Google performance campaigns",
+        slug: "ai-search-optimization",
+        title: "AI Search Optimization",
+        icon: ScanSearch,
+        tagline: "Get cited by ChatGPT, Perplexity & AI Overviews",
         summary:
-          "Performance campaigns built on clean tracking and real cash return. We rebuild your pixel architecture and funnel targeted buyers through accounts engineered for ROI.",
+          "Buyers now research vendors inside ChatGPT, Perplexity, and Google AI Overviews before they ever click a link. We optimize your brand to be the answer AI engines cite — the #1 new growth channel of 2026.",
+        overview: {
+          heading: "If AI can't vouch for you, you're invisible",
+          body: [
+            "Answer Engine Optimization (AEO) — also called GEO — is the discipline of structuring your content, schema, and authority signals so AI platforms cite your brand when answering buyer questions. Nearly 9 in 10 B2B buyers now use generative AI during vendor research; brands the machines can't vouch for lose the deal before outreach even lands.",
+            "We start with an AI Visibility Audit: a full report of how your brand currently appears across ChatGPT, Perplexity, Gemini, and Google AI Overviews versus your competitors — which prompts you win, which you lose, and why.",
+            "Then we close the gaps: entity and schema optimization, citation-ready content built around real buyer prompts, and the off-site authority work that carries most of the weight in AI synthesis. Every month you see exactly which AI engines cite you, for which questions, and how that trends.",
+          ],
+        },
         capabilities: [
           {
-            title: "Pixel architecture rebuilds",
+            title: "AI Visibility Audit",
             description:
-              "Complete Meta Business Manager and Google data pixel overhauls.",
+              "How your brand appears across ChatGPT, Perplexity, Gemini, and AI Overviews — mapped prompt by prompt.",
           },
           {
-            title: "Account structure audits",
+            title: "Entity & schema optimization",
             description:
-              "Deep structural audits that isolate what's actually profitable.",
+              "Structured data and content formatting that makes your pages easy for AI engines to extract and cite.",
           },
           {
-            title: "Scalable spend models",
+            title: "Authority & citation building",
             description:
-              "Frameworks that lower CAC while growing profitable volume.",
+              "Earned mentions in the sources AI engines trust — the most durable ranking signal in AI search.",
           },
         ],
         deliverables: [
-          "Pixel & tracking rebuild",
-          "Campaign structure",
-          "Audience architecture",
-          "Reporting dashboard",
+          "AI Visibility Report (30-day audit)",
+          "Schema & entity optimization",
+          "Citation-ready content strategy",
+          "Monthly AI citation tracking",
         ],
         outcomes: [
-          { value: "4.8x", label: "ROAS" },
-          { value: "-34%", label: "CAC" },
-          { value: "98%", label: "Pixel health" },
+          { value: "4+", label: "AI engines tracked" },
+          { value: "30d", label: "To first visibility report" },
+          { value: "94%", label: "Of CMOs increasing AEO spend" },
         ],
         process: [
           {
             title: "Audit",
-            description: "We assess tracking, accounts, and spend efficiency.",
+            description:
+              "30-day AI Visibility Report across every major AI engine.",
           },
           {
-            title: "Rebuild",
-            description: "Clean pixels and a profitable campaign structure.",
+            title: "Optimize",
+            description:
+              "Schema, entities, and content rebuilt for AI citation.",
           },
           {
-            title: "Scale",
-            description: "Tune and expand what proves profitable.",
+            title: "Earn",
+            description:
+              "Authority building and monthly citation tracking that compounds.",
           },
         ],
         faqs: [
           {
-            q: "What's the minimum ad budget to work with you?",
-            a: "There's no hard floor — the structure we build scales with spend. What matters is that your budget can generate enough conversion data to optimize against; we'll tell you honestly in the audit.",
+            q: "How is AEO different from SEO?",
+            a: "SEO optimizes for ranked links; AEO optimizes for being cited inside AI-generated answers. The work overlaps — content, schema, authority — but AEO targets how models extract, synthesize, and recommend. Done right, it strengthens your traditional SEO too.",
           },
           {
-            q: "How soon can we expect results?",
-            a: "Tracking fixes pay off immediately. Campaigns typically need two to four weeks of learning before efficiency compounds — we share progress weekly so nothing is a black box.",
+            q: "How do you measure results?",
+            a: "We track which prompts your brand is cited for across ChatGPT, Perplexity, Gemini, and Google AI Overviews, benchmarked against competitors, plus referral traffic and pipeline from AI sources. You get a plain-numbers monthly report.",
           },
           {
-            q: "Do you fix tracking, or just run ads?",
-            a: "Tracking comes first. We rebuild your pixel and server-side (Conversions API) setup before scaling spend, because optimizing on bad data just burns budget faster.",
+            q: "How long until AI engines start citing us?",
+            a: "Schema and content fixes can show up within weeks as models refresh. Durable citation growth — earned through authority building — typically compounds over two to four months. The audit sets realistic targets for your category.",
           },
           {
-            q: "How do you report performance?",
-            a: "A live dashboard with spend, revenue, CAC, and ROAS in plain numbers, plus a weekly summary of what we changed and why.",
+            q: "Do we still need traditional SEO?",
+            a: "Yes — AI engines learn from the same web Google indexes, so a healthy organic foundation feeds AEO. We treat them as one system: SEO keeps you indexed and ranked, AEO makes you the answer.",
           },
         ],
       },
@@ -808,16 +839,16 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         slug: "creative-motion",
-        title: "Creative & Motion",
+        title: "AI Creative Production",
         icon: Clapperboard,
-        tagline: "Ad hooks & motion graphic assets",
+        tagline: "UGC-style video & ad creative at AI speed",
         summary:
-          "High-impact creative built on psychological hooks. We produce motion graphics and ad assets designed to stop the scroll and drive action.",
+          "High-impact video and ad creative produced with AI — UGC-style videos without a film crew, motion graphics, and hook-driven variants shipped in days, not weeks.",
         capabilities: [
           {
-            title: "Motion graphics",
+            title: "AI video generation",
             description:
-              "Scroll-stopping animated assets for paid placements.",
+              "UGC-style ads and product videos produced with AI avatars and generation models — no film crew needed.",
           },
           {
             title: "Hook-driven creative",
@@ -825,14 +856,14 @@ export const serviceCategories: ServiceCategory[] = [
               "Concepts built on proven psychological triggers.",
           },
           {
-            title: "Creative testing",
+            title: "Rapid variant production",
             description:
-              "Rapid variant production to feed performance testing.",
+              "AI-accelerated batches that keep testing pipelines fed with fresh creative.",
           },
         ],
         deliverables: [
           "Creative concepts",
-          "Motion graphic assets",
+          "AI-generated video & motion assets",
           "Variant sets for testing",
           "Platform-ready exports",
         ],

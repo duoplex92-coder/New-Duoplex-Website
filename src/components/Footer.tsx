@@ -8,8 +8,8 @@ import { serviceCategories } from "@/data/services";
 
 const serviceColumnTitles: Record<string, string> = {
   design: "Design Services",
-  development: "Development Services",
-  "marketing-growth": "Marketing Services",
+  development: "AI & Development",
+  "marketing-growth": "AI Search & Growth",
   "amazon-growth": "Amazon Services",
 };
 
@@ -73,8 +73,9 @@ export function Footer() {
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-gray-600">
               A digital product and growth studio. We digitalize your business,
-              automate the busywork, and grow your sales — from website design
-              and AI automation to performance marketing and Amazon growth.
+              put AI to work answering calls and busywork, and grow your sales —
+              from AI voice agents and automation to AI search visibility and
+              Amazon growth.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {socials.map((social) => (

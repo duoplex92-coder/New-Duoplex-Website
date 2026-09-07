@@ -8,6 +8,8 @@ import { ServiceCardsGrid } from "@/components/services/ServiceCardsGrid";
 import { ServiceShowcase } from "@/components/services/ServiceShowcase";
 import { ServiceProcess } from "@/components/services/ServiceProcess";
 import { ServiceCTA } from "@/components/services/ServiceCTA";
+import { ServiceLiquidGlassSection } from "@/components/services/ServiceLiquidGlassSection";
+import { ServiceVideoCarouselSection } from "@/components/services/ServiceVideoCarouselSection";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import {
@@ -15,6 +17,7 @@ import {
   getRelatedServices,
   getServiceBySlug,
 } from "@/data/services";
+import { SITE_URL, SITE_NAME, CONTENT_UPDATED, jsonLdString } from "@/lib/site";
 
 export function generateStaticParams() {
   return allServices.map((service) => ({ slug: service.slug }));
@@ -30,9 +33,23 @@ export async function generateMetadata({
   if (!service) {
     return { title: "Service not found — Duoplex.pro" };
   }
+  const url = `/services/${service.slug}`;
   return {
-    title: `${service.title} — Duoplex.pro`,
+    title: service.title,
     description: service.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      url,
+      title: `${service.title} — ${SITE_NAME}`,
+      description: service.summary,
+      siteName: SITE_NAME,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${service.title} — ${SITE_NAME}`,
+      description: service.summary,
+    },
   };
 }
 
@@ -96,8 +113,80 @@ export default async function ServiceDetailPage({
     description: step.description,
   }));
 
+  const pageUrl = `${SITE_URL}/services/${service.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}/#webpage`,
+        url: pageUrl,
+        name: `${service.title} — ${SITE_NAME}`,
+        description: service.summary,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        dateModified: CONTENT_UPDATED,
+        inLanguage: "en",
+      },
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}/#service`,
+        name: service.title,
+        description: service.overview
+          ? service.overview.body.join(" ")
+          : service.summary,
+        serviceType: service.title,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: ["United States", "Worldwide"],
+        url: pageUrl,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: `${service.title} capabilities`,
+          itemListElement: service.capabilities.map((cap) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: cap.title,
+              description: cap.description,
+            },
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}/#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: `${SITE_URL}/services`,
+          },
+          { "@type": "ListItem", position: 3, name: service.title, item: pageUrl },
+        ],
+      },
+      ...(service.faqs && service.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${pageUrl}/#faq`,
+              mainEntity: service.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.q,
+                acceptedAnswer: { "@type": "Answer", text: faq.a },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
       <Navbar />
       <main className="pt-20">
         <ServicePageHero
@@ -172,6 +261,8 @@ export default async function ServiceDetailPage({
           </section>
         )}
 
+        <ServiceLiquidGlassSection accentText={accent.text} />
+
         <ServiceCardsGrid
           eyebrow="Capabilities"
           title="What's included"
@@ -234,6 +325,8 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </section>
+
+        <ServiceVideoCarouselSection accentText={accent.text} />
 
         <ServiceProcess
           title="Proven process for this service"

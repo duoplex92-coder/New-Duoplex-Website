@@ -2,15 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "./ui/Button";
+import { AnimatedGradientText } from "./ui/animated-gradient-text";
 import { ShimmerButton } from "./ui/shimmer-button";
 import { serviceCategories } from "@/data/services";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -46,7 +49,7 @@ export function Navbar() {
 
   const mobileLinks = [
     { href: "/products", label: "Our Products" },
-    { href: "/portfolio", label: "Portfolio" },
+    { href: "/gallery", label: "Gallery" },
     { href: "/about", label: "About Us" },
   ];
 
@@ -172,7 +175,13 @@ export function Navbar() {
                     onClick={closeMobile}
                     className="flex items-center justify-between rounded-xl px-2 py-3 text-base font-medium text-foreground transition-colors hover:bg-subtle"
                   >
-                    {link.label}
+                    {link.href === "/gallery" ? (
+                      <AnimatedGradientText className="text-base font-medium">
+                        {link.label}
+                      </AnimatedGradientText>
+                    ) : (
+                      link.label
+                    )}
                     <ArrowRight className="h-4 w-4 text-gray-300" />
                   </Link>
                 ))}
@@ -199,12 +208,14 @@ export function Navbar() {
       )
     : null;
 
+  const solidHeader = scrolled || pathname === "/gallery";
+
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-background/80 backdrop-blur-md border-b border-charcoal-border"
+          solidHeader
+            ? "border-b border-charcoal-border bg-background"
             : "bg-transparent"
         }`}
       >
@@ -315,10 +326,12 @@ export function Navbar() {
               Our Products
             </Link>
             <Link
-              href="/portfolio"
-              className="text-sm text-gray-600 transition-colors hover:text-foreground"
+              href="/gallery"
+              className="text-sm font-medium"
             >
-              Portfolio
+              <AnimatedGradientText className="text-sm font-medium">
+                Gallery
+              </AnimatedGradientText>
             </Link>
             <Link
               href="/about"

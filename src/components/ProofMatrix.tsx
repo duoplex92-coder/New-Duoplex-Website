@@ -32,9 +32,9 @@ const metrics = [
 
 const badges = [
   "Website Design & Build",
+  "AI Voice Agents",
   "Workflow Automation",
-  "AI Agents",
-  "Meta & Google Ads",
+  "AI Search (AEO)",
   "Amazon PPC & Listings",
   "CRM Integration",
 ];

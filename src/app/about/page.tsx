@@ -15,7 +15,15 @@ import { HeroHeading } from "@/components/ui/hero-heading";
 export const metadata: Metadata = {
   title: "About Us — Duoplex.pro",
   description:
-    "Duoplex is the growth partner behind ambitious businesses — website design, AI automation, performance marketing, and Amazon growth, all measured by one number: your revenue.",
+    "Duoplex is the growth partner behind ambitious businesses — AI voice agents, workflow automation, AI search optimization, design, and Amazon growth, all measured by one number: your revenue.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    url: "/about",
+    title: "About Us — Duoplex",
+    description:
+      "Duoplex is the growth partner behind ambitious businesses — AI voice agents, workflow automation, AI search optimization, design, and Amazon growth.",
+  },
 };
 
 const values = [

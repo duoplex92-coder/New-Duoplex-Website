@@ -69,10 +69,10 @@ const categoryQuestions: Record<string, Field[]> = {
       label: "What do you need built?",
       type: "options",
       options: [
-        "Website / web application",
-        "Backend & workflow automation",
+        "AI voice agent / receptionist",
+        "AI workflow automation",
         "AI agent / chatbot",
-        "Cloud, hosting or security",
+        "Website / web application",
       ],
     },
     {
@@ -80,10 +80,10 @@ const categoryQuestions: Record<string, Field[]> = {
       label: "What's the biggest problem right now?",
       type: "options",
       options: [
-        "Site is slow or unstable",
+        "We miss calls and lose leads",
         "Too much manual work",
         "Leads go cold before follow-up",
-        "Security / uptime worries",
+        "Site is slow or unstable",
         "It doesn't exist yet",
       ],
     },
@@ -98,18 +98,18 @@ const categoryQuestions: Record<string, Field[]> = {
   "marketing-growth": [
     {
       id: "channels",
-      label: "Which ad channels are you running?",
+      label: "Where do you want to be found?",
       type: "options",
       options: [
-        "Google Ads",
-        "Meta (Facebook / Instagram)",
-        "Both Google & Meta",
-        "Not running ads yet",
+        "AI search (ChatGPT, Perplexity, AI Overviews)",
+        "Google organic search (SEO)",
+        "Both AI & organic search",
+        "Not sure yet — need an audit",
       ],
     },
     {
       id: "adBudget",
-      label: "Monthly ad spend",
+      label: "Monthly marketing budget",
       type: "options",
       options: ["Under $1,000", "$1,000 – $5,000", "$5,000 – $20,000", "$20,000+"],
     },
@@ -118,8 +118,8 @@ const categoryQuestions: Record<string, Field[]> = {
       label: "What's the biggest problem right now?",
       type: "options",
       options: [
-        "Ads aren't profitable",
-        "Tracking / data is unclear",
+        "Competitors show up in AI answers — we don't",
+        "Traffic is dropping since AI search took over",
         "Site doesn't convert the traffic",
         "Need more volume & scale",
       ],

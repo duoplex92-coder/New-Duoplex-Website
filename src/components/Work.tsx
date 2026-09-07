@@ -1,67 +1,39 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { MagicCard } from "@/components/ui/magic-card";
-import { BorderBeam } from "@/components/ui/border-beam";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { SparklesText } from "@/components/ui/sparkles-text";
-import { cn } from "@/lib/utils";
+import LiquidGlassCarousel from "@/components/LiquidGlassCarousel";
 
 const projects = [
   {
-    category: "SaaS · Clinic Management",
-    title: "Apointify",
-    result: "Stops revenue lost to no-shows",
-    description:
-      "Built the appointment and clinic management system that fills schedules and recovers no-show revenue — guest booking links patients use in seconds, automatic reminders before every visit, multi-clinic dashboards with revenue visibility, and HIPAA-compliant patient data.",
-    href: "https://apointify.app/",
-    image: "/images/work/apointify-bg.png",
-    span: "lg:col-span-2",
-    from: "#60a5fa",
-    to: "#2563eb",
+    brand: "Apointify",
+    description: "Stops revenue lost to no-shows",
+    image: { src: "/images/work/apointify-bg.png", alt: "Apointify" },
   },
   {
-    category: "E-commerce · Hardware",
-    title: "BTRtec",
-    result: "Digitized smart-lock commerce",
-    description:
-      "Engineered a conversion-focused commerce experience for next-gen smart locks across Canada & the USA — product discovery, door compatibility, secure checkout, and installation-led purchase flows.",
-    href: "https://www.btrtec.com/en-ca",
-    image: "/images/work/btrtec-bg.png",
-    span: "",
-    from: "#64748b",
-    to: "#0f172a",
+    brand: "BTRtec",
+    description: "Digitized smart-lock commerce",
+    image: { src: "/images/work/btrtec-bg.png", alt: "BTRtec" },
   },
   {
-    category: "Healthcare · Brand Site",
-    title: "Grace Family Acupuncture",
-    result: "Practice fully online",
-    description:
-      "Digitized a five-generation acupuncture practice with a calm, conversion-ready web presence — specialties, patient stories, and booking pathways that turn local search into scheduled care.",
-    href: "https://www.gracefamilyacupuncture.com/",
-    image: "/images/work/grace-bg.png",
-    span: "",
-    from: "#34d399",
-    to: "#059669",
+    brand: "Grace Family Acupuncture",
+    description: "Practice fully online",
+    image: { src: "/images/work/grace-bg.png", alt: "Grace Family Acupuncture" },
   },
   {
-    category: "EdTech · Transport Ops",
-    title: "Care Transport Qatar",
-    result: "School fleet command center",
-    description:
-      "Delivered a multi-portal transportation system for schools — real-time GPS tracking, 2-stage pickup/drop attendance, and dedicated Admin, Parent, and Conductor dashboards for safer student journeys.",
-    href: "https://care-transport.netlify.app",
-    image: "/images/work/care-transport-bg.png",
-    span: "lg:col-span-2",
-    from: "#38bdf8",
-    to: "#059669",
+    brand: "Care Transport Qatar",
+    description: "School fleet command center",
+    image: {
+      src: "/images/work/care-transport-bg.png",
+      alt: "Care Transport Qatar",
+    },
   },
 ];
 
 export function Work() {
   return (
-    <section id="work" data-no-word-scrub className="py-24">
+    <section id="work" data-no-word-scrub className="overflow-hidden py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <BlurFade delay={0.05} inView>
@@ -95,79 +67,48 @@ export function Work() {
             </a>
           </BlurFade>
         </div>
+      </div>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <BlurFade
-              key={project.title}
-              delay={0.1 + i * 0.08}
-              inView
-              className={project.span}
-            >
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block h-full"
-              >
-                <MagicCard
-                  className="h-full min-h-[360px] rounded-2xl"
-                  gradientFrom={project.from}
-                  gradientTo={project.to}
-                  gradientColor="#f8fafc"
-                  gradientOpacity={0.35}
-                >
-                  <div className="relative flex h-full min-h-[360px] flex-col justify-end overflow-hidden p-8">
-                    <div className="absolute inset-0 overflow-hidden">
-                      <Image
-                        src={project.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className={cn(
-                          "object-cover object-center opacity-[0.32] saturate-[0.9]",
-                          "scale-105 transition-all duration-700 ease-out",
-                          "group-hover:opacity-[0.48] group-hover:scale-110 group-hover:saturate-100",
-                        )}
-                        priority={i < 2}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-white/40" />
-                      <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-white/20" />
-                    </div>
-
-                    <div className="absolute right-6 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-charcoal-border bg-background/90 opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:opacity-100 group-hover:scale-110">
-                      <ArrowUpRight className="h-4 w-4 text-foreground" />
-                    </div>
-
-                    <div className="relative z-10">
-                      <p className="text-xs font-medium uppercase tracking-wider text-gray-500">
-                        {project.category}
-                      </p>
-                      <h3 className="mt-2 text-2xl font-bold text-foreground">
-                        {project.title}
-                      </h3>
-                      <p className="mt-3 max-w-md text-sm leading-relaxed text-gray-600">
-                        {project.description}
-                      </p>
-                      <p className="mt-5 inline-flex items-center rounded-full border border-charcoal-border bg-background/90 px-3 py-1 text-sm font-semibold text-foreground shadow-sm backdrop-blur-sm">
-                        {project.result}
-                      </p>
-                    </div>
-
-                    <BorderBeam
-                      size={100}
-                      duration={10}
-                      delay={i * 0.4}
-                      colorFrom={project.from}
-                      colorTo={project.to}
-                      borderWidth={1.5}
-                    />
-                  </div>
-                </MagicCard>
-              </a>
-            </BlurFade>
-          ))}
-        </div>
+      <div className="relative mt-12 h-[min(78vh,720px)] w-full">
+        <LiquidGlassCarousel
+          projects={projects}
+          panelHeight={420}
+          gap={12}
+          glide={0.075}
+          wheelSensitivity={1}
+          snap
+          snapDistance={60}
+          snapDelay={120}
+          speedShrink={60}
+          lensShape="circle"
+          lensRotation={65}
+          lensWidth={0.565}
+          lensHeight={1}
+          lensX={0.5}
+          lensY={0.5}
+          dispersion={11}
+          zoom={0}
+          blur={0}
+          glow={4.2}
+          blueRing={6}
+          blueColor="#009dff"
+          shimmer
+          rimWave={0.6}
+          entryAnimation
+          focusScale={1.18}
+          background="#ffffff"
+          foreground="#000000"
+          showLabels
+          showCursor
+          font={{
+            fontFamily: "Inter, sans-serif",
+            fontSize: 16,
+            fontWeight: 400,
+            lineHeight: "1.25em",
+          }}
+          pixelRatio={2}
+          style={{ width: "100%", height: "100%" }}
+        />
       </div>
     </section>
   );

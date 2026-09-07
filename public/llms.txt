@@ -1,0 +1,31 @@
+# Duoplex
+
+> Duoplex (duoplex.pro) is a digital product and growth studio. We deploy AI voice agents (24/7 AI receptionists that answer every call and book appointments), build fixed-scope AI workflow automation on n8n and Make, run AI Search Optimization (AEO/GEO) so brands get cited by ChatGPT, Perplexity, Gemini, and Google AI Overviews, design conversion-first websites, and manage Amazon stores end to end (listings, A+ Content, PPC, account health). We serve businesses in the USA and worldwide. Contact: team@duoplex.pro.
+
+Key facts:
+- AI Voice Agents: 24/7 call answering, lead qualification, calendar booking. 62% of small-business calls go unanswered and 85% of those callers never call back — our agents remove that leak at a fraction of a receptionist's cost.
+- AI Search Optimization (AEO/GEO): 30-day AI Visibility Audit across ChatGPT, Perplexity, Gemini, and Google AI Overviews, then schema, entity, and authority optimization with monthly citation tracking.
+- AI Workflow Automation: productized n8n/Make builds — lead qualification, review requests, outreach pipelines, back-office automation — with monitoring retainers.
+- Custom AI Agents & LLM: production-grade agents grounded in your data, with guardrails and evaluation.
+- Amazon Growth: full account management, listing & A+ optimization, PPC, and launch strategy for US, CA, UK, EU, and UAE marketplaces.
+
+## Services
+- [All services](https://www.duoplex.pro/services): Full service catalog.
+- [AI Voice Agents](https://www.duoplex.pro/services/ai-voice-agents): 24/7 AI receptionists that never miss a call.
+- [AI Workflow Automation](https://www.duoplex.pro/services/ai-workflow-automation): Fixed-scope n8n/Make automations that replace busywork.
+- [AI Agents & LLM](https://www.duoplex.pro/services/ai-agents-llm): Custom autonomous agents on your data.
+- [AI Search Optimization](https://www.duoplex.pro/services/ai-search-optimization): Get cited by ChatGPT, Perplexity & AI Overviews.
+- [Funnel Optimization](https://www.duoplex.pro/services/funnel-optimization): Split testing & smart retargeting.
+- [AI Creative Production](https://www.duoplex.pro/services/creative-motion): UGC-style video & ad creative at AI speed.
+- [E-Commerce Growth](https://www.duoplex.pro/services/ecommerce-growth): Cross-border headless commerce.
+- [UI/UX Design](https://www.duoplex.pro/services/ui-ux-design): Conversion-first interfaces in Figma.
+- [Frontend Engineering](https://www.duoplex.pro/services/frontend-engineering): Next.js edge-fast builds.
+- [Amazon Account Management](https://www.duoplex.pro/services/amazon-account-management): Your Amazon store, run A to Z.
+- [Amazon Listing & A+ Content](https://www.duoplex.pro/services/amazon-listing-optimization): Listings that rank and convert.
+- [Amazon PPC](https://www.duoplex.pro/services/amazon-ppc): Sponsored ads tuned for profit.
+- [Amazon Launch & Growth](https://www.duoplex.pro/services/amazon-launch-growth): Data-backed launch roadmaps.
+
+## Company
+- [About Duoplex](https://www.duoplex.pro/about): Who we are and how we work.
+- [Start a project](https://www.duoplex.pro/start-project): Project brief and free strategy call.
+- [Portfolio](https://www.duoplex.pro/portfolio): Selected client work and case studies.

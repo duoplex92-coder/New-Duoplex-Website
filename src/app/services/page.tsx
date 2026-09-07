@@ -4,20 +4,44 @@ import { Footer } from "@/components/Footer";
 import { ServicePageHero } from "@/components/services/ServicePageHero";
 import { ServiceCardsGrid } from "@/components/services/ServiceCardsGrid";
 import { ServiceShowcase } from "@/components/services/ServiceShowcase";
+import { ServiceLiquidGlassSection } from "@/components/services/ServiceLiquidGlassSection";
+import { ServiceVideoCarouselSection } from "@/components/services/ServiceVideoCarouselSection";
 import { ServiceProcess } from "@/components/services/ServiceProcess";
 import { ServiceCTA } from "@/components/services/ServiceCTA";
 import { allServices } from "@/data/services";
+import { SITE_URL, jsonLdString } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services — Duoplex.pro",
   description:
-    "Design, development, performance marketing, and Amazon growth services — engineered as one integrated growth engine. Explore every capability Duoplex offers.",
+    "AI voice agents, workflow automation, AI search optimization (AEO), design, and Amazon growth — engineered as one integrated growth engine. Explore every capability Duoplex offers.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    type: "website",
+    url: "/services",
+    title: "Services — Duoplex",
+    description:
+      "AI voice agents, workflow automation, AI search optimization (AEO), design, and Amazon growth — engineered as one integrated growth engine.",
+  },
+};
+
+const servicesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Duoplex Services",
+  itemListElement: allServices.map((service, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: service.title,
+    description: service.summary,
+    url: `${SITE_URL}/services/${service.slug}`,
+  })),
 };
 
 const accentGradients: Record<string, { from: string; to: string; text: string }> = {
   Design: { from: "#60a5fa", to: "#2563eb", text: "text-duoplex-blue" },
-  Development: { from: "#34d399", to: "#059669", text: "text-duoplex-green" },
-  "Marketing & Growth": { from: "#c4b5fd", to: "#7c3aed", text: "text-purple-500" },
+  "AI & Development": { from: "#34d399", to: "#059669", text: "text-duoplex-green" },
+  "AI Search & Growth": { from: "#c4b5fd", to: "#7c3aed", text: "text-purple-500" },
   "Amazon Growth": { from: "#fdba74", to: "#ea580c", text: "text-orange-500" },
 };
 
@@ -37,6 +61,10 @@ export default function ServicesIndexPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(servicesJsonLd) }}
+      />
       <Navbar />
       <main className="pt-20">
         <ServicePageHero
@@ -44,8 +72,8 @@ export default function ServicesIndexPage() {
             { label: "Home", href: "/" },
             { label: "Services" },
           ]}
-          title="Services built for modern growth teams"
-          description="Design, engineering, paid acquisition, and Amazon growth — fully integrated, so every click you pay for has a clear path to revenue."
+          title="Services built for the AI-first growth era"
+          description="AI voice agents, workflow automation, AI search visibility, design, and Amazon growth — fully integrated, so every lead has a clear path to revenue."
           iconName="design"
           ctaLabel="Get Started"
           ctaHref="/start-project"
@@ -61,9 +89,13 @@ export default function ServicesIndexPage() {
 
         <ServiceShowcase />
 
+        <ServiceLiquidGlassSection />
+
         <ServiceProcess />
 
         <ServiceCTA />
+
+        <ServiceVideoCarouselSection />
       </main>
       <Footer />
     </>

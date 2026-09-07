@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Megaphone, Monitor, Server, Store } from "lucide-react";
+import { ArrowUpRight, Bot, Monitor, ScanSearch, Store } from "lucide-react";
 import { MagicCard } from "@/components/ui/magic-card";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { Ripple } from "@/components/ui/ripple";
@@ -30,14 +30,14 @@ const services = [
   },
   {
     number: "02",
-    icon: Server,
-    title: "Automate Your Workflow",
-    subtitle: "AI & Business Automation",
+    icon: Bot,
+    title: "Never Miss a Customer",
+    subtitle: "AI Voice Agents & Automation",
     description:
-      "We connect your tools so leads, orders, and follow-ups handle themselves. No more copy-pasting into spreadsheets — and no lead ever goes cold.",
+      "An AI receptionist answers every call 24/7, books the appointment, and logs the lead — while automated workflows handle the follow-ups, reviews, and busywork behind it.",
     capabilities: [
+      "AI receptionists answer 24/7",
       "Leads answered in 60 seconds",
-      "AI agents that work 24/7",
       "CRM & tool integrations",
       "Hours of manual work removed",
     ],
@@ -50,16 +50,16 @@ const services = [
   },
   {
     number: "03",
-    icon: Megaphone,
-    title: "Grow With Ads",
-    subtitle: "Performance Marketing",
+    icon: ScanSearch,
+    title: "Get Found in AI Search",
+    subtitle: "AEO & Growth Marketing",
     description:
-      "Meta and Google campaigns built on clean tracking, so you always know which dollar made you money — and can spend more of the ones that do.",
+      "Your buyers now ask ChatGPT and Google AI who to hire. We make AI engines cite your brand — then turn that visibility into sales with optimized funnels and AI-made creative.",
     capabilities: [
-      "Meta & Google ad campaigns",
-      "Tracking you can trust",
-      "Scroll-stopping ad creatives",
-      "Retargeting that recovers sales",
+      "Cited by ChatGPT & AI Overviews",
+      "30-day AI Visibility Audit",
+      "Funnel & conversion optimization",
+      "AI-generated video creative",
     ],
     accent: "text-purple-500",
     gradientFrom: "#c4b5fd",
@@ -122,8 +122,9 @@ export function Services() {
           <BlurFade delay={0.15} inView>
             <p className="max-w-md text-gray-600">
               Most agencies do one piece and disappear. We stay for the whole
-              journey — build your digital presence, automate the busywork, and
-              bring you customers through ads and Amazon. All fully integrated.
+              journey — build your digital presence, put AI to work answering
+              calls and busywork, and bring you customers through AI search and
+              Amazon. All fully integrated.
             </p>
           </BlurFade>
         </div>

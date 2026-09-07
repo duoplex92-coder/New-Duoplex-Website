@@ -13,12 +13,12 @@ const stats = [
 
 const disciplines = [
   "Website Design & Build",
+  "AI Voice Agents",
   "Workflow Automation",
   "AI Agents",
-  "Meta & Google Ads",
+  "AI Search Optimization (AEO)",
   "Amazon PPC & Listings",
   "E-Commerce Growth",
-  "Cloud Infrastructure",
 ];
 
 export function HeroStats() {
