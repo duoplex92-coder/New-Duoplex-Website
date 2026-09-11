@@ -1,27 +1,8 @@
 "use client";
 
-import VideoCarousel from "@/components/VideoCarousel";
-
-const items = [
-  {
-    sourceType: "url" as const,
-    url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-    upload: "",
-    poster: {
-      src: "https://framerusercontent.com/images/f9RiWoNpmlCMqVRIHz8l8wYfeI.jpg",
-      alt: "Poster",
-    },
-  },
-  {
-    sourceType: "url" as const,
-    url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-    upload: "",
-    poster: {
-      src: "https://framerusercontent.com/images/BYnxEV1zjYb9bhWh1IwBZ1ZoS60.jpg",
-      alt: "Poster",
-    },
-  },
-];
+import VideoCarousel, {
+  DEFAULT_VIDEO_CAROUSEL_ITEMS,
+} from "@/components/VideoCarousel";
 
 export function ServiceVideoCarouselSection({
   accentText = "text-duoplex-blue",
@@ -42,7 +23,7 @@ export function ServiceVideoCarouselSection({
       </div>
       <div className="relative h-[60vh] w-full">
         <VideoCarousel
-          items={items}
+          items={DEFAULT_VIDEO_CAROUSEL_ITEMS}
           orientation="horizontal"
           cardWidth={270}
           cardHeight={420}

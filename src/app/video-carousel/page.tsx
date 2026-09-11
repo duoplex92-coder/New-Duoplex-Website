@@ -1,32 +1,15 @@
 "use client";
 
-import VideoCarousel from "@/components/VideoCarousel";
+import VideoCarousel, {
+  DEFAULT_VIDEO_CAROUSEL_ITEMS,
+} from "@/components/VideoCarousel";
 
 export default function VideoCarouselPage() {
   return (
     <main className="flex h-dvh w-screen items-center justify-center overflow-hidden bg-white">
       <section className="h-[60%] w-full">
         <VideoCarousel
-        items={[
-          {
-            sourceType: "url",
-            url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-            upload: "",
-            poster: {
-              src: "https://framerusercontent.com/images/f9RiWoNpmlCMqVRIHz8l8wYfeI.jpg",
-              alt: "Poster",
-            },
-          },
-          {
-            sourceType: "url",
-            url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-            upload: "",
-            poster: {
-              src: "https://framerusercontent.com/images/BYnxEV1zjYb9bhWh1IwBZ1ZoS60.jpg",
-              alt: "Poster",
-            },
-          },
-        ]}
+        items={DEFAULT_VIDEO_CAROUSEL_ITEMS}
         orientation="horizontal"
         cardWidth={270}
         cardHeight={420}

@@ -38,39 +38,62 @@ type CarouselItem = {
     poster?: { src: string; srcSet?: string; alt?: string }
 }
 
-const DEFAULT_VIDEO_URL =
-    "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4"
-const ORIGINAL_DEFAULT_TWO_ITEMS: CarouselItem[] = [
+const DEFAULT_YOUTUBE_VIDEOS = [
     {
-        sourceType: "url",
-        url: DEFAULT_VIDEO_URL,
-        upload: "",
-        poster: {
-            src: "https://framerusercontent.com/images/f9RiWoNpmlCMqVRIHz8l8wYfeI.jpg",
-            alt: "Poster",
-        },
+        url: "https://www.youtube.com/embed/o61dEPDK-kA",
+        title: "Beige July V3",
     },
     {
-        sourceType: "url",
-        url: DEFAULT_VIDEO_URL,
-        upload: "",
-        poster: {
-            src: "https://framerusercontent.com/images/BYnxEV1zjYb9bhWh1IwBZ1ZoS60.jpg",
-            alt: "Poster",
-        },
+        url: "https://www.youtube.com/embed/kLPLlX56Hck",
+        title: "Beige July V2",
     },
-]
-const BUILT_IN_DEFAULT_TEN_ITEMS: CarouselItem[] = [
-    ...ORIGINAL_DEFAULT_TWO_ITEMS,
-    { sourceType: "url", url: DEFAULT_VIDEO_URL, upload: "" },
-    { sourceType: "url", url: DEFAULT_VIDEO_URL, upload: "" },
-    { sourceType: "url", url: DEFAULT_VIDEO_URL, upload: "" },
-    { sourceType: "url", url: DEFAULT_VIDEO_URL, upload: "" },
-    { sourceType: "url", url: DEFAULT_VIDEO_URL, upload: "" },
-    { sourceType: "url", url: DEFAULT_VIDEO_URL, upload: "" },
-    { sourceType: "url", url: DEFAULT_VIDEO_URL, upload: "" },
-    { sourceType: "url", url: DEFAULT_VIDEO_URL, upload: "" },
-]
+    {
+        url: "https://www.youtube.com/embed/jWkL8rWZSpk",
+        title: "Cheesy Irish",
+    },
+    {
+        url: "https://www.youtube.com/embed/3fT3kpbVciY",
+        title: "Beige July Ad Creative 3",
+    },
+    {
+        url: "https://www.youtube.com/embed/aLHtDKHFlIs",
+        title: "Watermelon Lime",
+    },
+    {
+        url: "https://www.youtube.com/embed/551iTvE9rV0",
+        title: "Beige July Ad Creative 1",
+    },
+    {
+        url: "https://www.youtube.com/embed/7WtuOUMWH34",
+        title: "Christmas Craft Ideas Ideas Youll Keep Coming Back",
+    },
+    {
+        url: "https://www.youtube.com/embed/hAeJbJULq_0",
+        title: "UGC ads",
+    },
+    {
+        url: "https://www.youtube.com/embed/mITiOciu7Pg",
+        title: "UGC2",
+    },
+    {
+        url: "https://www.youtube.com/embed/0R0K9N2urGI",
+        title: "Grab Sale V6",
+    },
+] as const
+
+export const DEFAULT_VIDEO_CAROUSEL_ITEMS: CarouselItem[] =
+    DEFAULT_YOUTUBE_VIDEOS.map(({ url, title }) => {
+        const id = url.split("/embed/")[1]
+        return {
+            sourceType: "url" as const,
+            url,
+            upload: "",
+            poster: {
+                src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+                alt: title,
+            },
+        }
+    })
 
 interface Props {
     items: CarouselItem[]
@@ -133,14 +156,6 @@ function getItemSrc(item: CarouselItem) {
 
 function isTruthyUrl(s: string) {
     return typeof s === "string" && s.trim().length > 0
-}
-
-function isOriginalTwoItemDefaultList(items: CarouselItem[]) {
-    if (!Array.isArray(items) || items.length !== 2) return false
-    return (
-        (items[0]?.url || "") === DEFAULT_VIDEO_URL &&
-        (items[1]?.url || "") === DEFAULT_VIDEO_URL
-    )
 }
 
 type ResolvedMedia = {
@@ -248,6 +263,26 @@ function resolveItemMedia(item: CarouselItem): ResolvedMedia {
     return { kind: "unsupported", src }
 }
 
+function youtubePlayerSrc(embedSrc: string) {
+    const id = embedSrc.split("/embed/")[1]?.split("?")[0] || ""
+    const params = new URLSearchParams({
+        autoplay: "1",
+        mute: "1",
+        playsinline: "1",
+        rel: "0",
+        enablejsapi: "1",
+        controls: "0",
+        modestbranding: "1",
+        iv_load_policy: "3",
+        fs: "0",
+        disablekb: "1",
+        cc_load_policy: "0",
+        loop: "1",
+        playlist: id,
+    })
+    return `${embedSrc}?${params.toString()}`
+}
+
 function toRgba(color: string, alpha: number) {
     const a = Math.max(0, Math.min(1, alpha))
     const c = String(color || "").trim()
@@ -297,7 +332,7 @@ export default function VideoCarousel(props: Props) {
     const reducedMotion = useReducedMotion()
 
     const {
-        items = BUILT_IN_DEFAULT_TEN_ITEMS,
+        items = DEFAULT_VIDEO_CAROUSEL_ITEMS,
         orientation = "horizontal",
         cardWidth = 270,
         cardHeight = 420,
@@ -328,13 +363,7 @@ export default function VideoCarousel(props: Props) {
         style,
     } = props
 
-    const effectiveItems = React.useMemo(
-        () =>
-            isOriginalTwoItemDefaultList(items)
-                ? BUILT_IN_DEFAULT_TEN_ITEMS
-                : items,
-        [items]
-    )
+    const effectiveItems = items
     const count = effectiveItems?.length ?? 0
 
     const containerRef = React.useRef<HTMLDivElement>(null)
@@ -839,30 +868,59 @@ export default function VideoCarousel(props: Props) {
                     ) : resolved.kind === "youtube" ||
                       resolved.kind === "vimeo" ? (
                         isActive && inView && !isStatic ? (
-                            <iframe
-                                ref={(el) => {
-                                    iframeEls.current[i] = el
-                                }}
-                                src={
-                                    resolved.kind === "youtube"
-                                        ? `${resolved.embedSrc}?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1`
-                                        : `${resolved.embedSrc}?autoplay=1&muted=1&api=1&dnt=1`
-                                }
-                                title={
-                                    resolved.providerTitle || `Video ${i + 1}`
-                                }
-                                allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                                allowFullScreen
-                                loading="lazy"
-                                referrerPolicy="strict-origin-when-cross-origin"
+                            <div
                                 style={{
-                                    width: "100%",
-                                    height: "100%",
-                                    border: "0",
-                                    display: "block",
-                                    background: cardBackground,
+                                    position: "absolute",
+                                    inset: 0,
+                                    overflow: "hidden",
                                 }}
-                            />
+                            >
+                                <iframe
+                                    ref={(el) => {
+                                        iframeEls.current[i] = el
+                                    }}
+                                    src={
+                                        resolved.kind === "youtube"
+                                            ? youtubePlayerSrc(
+                                                  resolved.embedSrc || ""
+                                              )
+                                            : `${resolved.embedSrc}?autoplay=1&muted=1&api=1&dnt=1&background=1`
+                                    }
+                                    title={
+                                        resolved.providerTitle ||
+                                        `Video ${i + 1}`
+                                    }
+                                    allow={
+                                        resolved.kind === "youtube"
+                                            ? "autoplay; encrypted-media"
+                                            : "autoplay; fullscreen; picture-in-picture; encrypted-media"
+                                    }
+                                    allowFullScreen={
+                                        resolved.kind !== "youtube"
+                                    }
+                                    loading="lazy"
+                                    tabIndex={-1}
+                                    referrerPolicy="strict-origin-when-cross-origin"
+                                    style={{
+                                        position: "absolute",
+                                        top: "50%",
+                                        left: "50%",
+                                        width:
+                                            resolved.kind === "youtube"
+                                                ? "115%"
+                                                : "100%",
+                                        height:
+                                            resolved.kind === "youtube"
+                                                ? "145%"
+                                                : "100%",
+                                        transform: "translate(-50%, -50%)",
+                                        border: "0",
+                                        display: "block",
+                                        background: cardBackground,
+                                        pointerEvents: "none",
+                                    }}
+                                />
+                            </div>
                         ) : item.poster?.src ? (
                             <img
                                 src={item.poster.src}
@@ -1312,66 +1370,7 @@ addPropertyControls(VideoCarousel, {
         type: ControlType.Array,
         title: "Videos",
         maxCount: 12,
-        defaultValue: [
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-                poster: {
-                    src: "https://framerusercontent.com/images/f9RiWoNpmlCMqVRIHz8l8wYfeI.jpg",
-                    alt: "Poster",
-                },
-            },
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-                poster: {
-                    src: "https://framerusercontent.com/images/BYnxEV1zjYb9bhWh1IwBZ1ZoS60.jpg",
-                    alt: "Poster",
-                },
-            },
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-            },
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-            },
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-            },
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-            },
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-            },
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-            },
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-            },
-            {
-                sourceType: "url",
-                url: "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
-                upload: "",
-            },
-        ],
+        defaultValue: DEFAULT_VIDEO_CAROUSEL_ITEMS,
         control: {
             type: ControlType.Object,
             controls: {
@@ -1386,8 +1385,7 @@ addPropertyControls(VideoCarousel, {
                 url: {
                     type: ControlType.String,
                     title: "Video URL",
-                    defaultValue:
-                        "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4",
+                    defaultValue: DEFAULT_YOUTUBE_VIDEOS[0].url,
                     hidden: (p: any) => p.sourceType !== "url",
                 },
                 upload: {
